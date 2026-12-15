@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """공통 규칙 복사 + 스킬 점검 + claude.ai 업로드용 zip 생성.
 
-    python scripts/build.py           # 복사·점검·zip(dist/)
+    python scripts/build.py           # 복사·점검·zip(zips/)
     python scripts/build.py --check   # 사본이 원본과 같은지, 점검만 (파일을 바꾸지 않음)
 """
 import re
@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COMMON = ROOT / "shared" / "common-rules.md"
 SKILLS = ROOT / "skills"
-DIST = ROOT / "dist"
+DIST = ROOT / "zips"
 
 TAIL = "보고서 문안 교정은 koreport-revise, 회사 양식 장표는 koreport-skill."
 # 공통 규칙 10: 다른 스킬 몫의 작동 문구

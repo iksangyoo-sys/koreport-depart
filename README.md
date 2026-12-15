@@ -36,7 +36,7 @@ npx skills add iksangyoo-sys/koreport-depart
 
 **claude.ai (웹·데스크톱 앱)**
 
-[Releases](https://github.com/iksangyoo-sys/koreport-depart/releases)에서 필요한 부서의 `depart-*.zip`을 받아 설정 → 기능(Capabilities) → 스킬에서 업로드합니다. zip 하나가 스킬 하나입니다. 저장소를 받아 `python scripts/build.py`를 실행해도 `dist/`에 같은 zip 10개가 생깁니다.
+저장소의 [`zips/`](https://github.com/iksangyoo-sys/koreport-depart/tree/main/zips) 폴더에서 필요한 부서의 `depart-*.zip`을 열고 Download(⬇) 버튼으로 받아 설정 → 기능(Capabilities) → 스킬에서 업로드합니다. zip 하나가 스킬 하나입니다. 저장소를 받아 `python scripts/build.py`를 실행하면 `zips/`의 zip 10개가 새로 만들어집니다.
 
 함께 설치하면 좋은 스킬: koreport-revise(보고 문장 기준), koreport-skill(회사 양식 장표, 01·06에서 사용). 없으면 부서 스킬이 공통 규칙 5·8·9를 직접 지킵니다.
 
@@ -50,7 +50,8 @@ npx skills add iksangyoo-sys/koreport-depart
 shared/common-rules.md      공통 규칙 1~10 (원본, 여기만 고친다)
 skills/<스킬>/SKILL.md       부서별 매개변수·계산·산출물
 skills/<스킬>/references/common-rules.md   build.py가 복사한 사본
-scripts/build.py            사본 복사 + 점검 + zip 생성 (--check: 점검만)
+scripts/build.py            사본 복사 + 점검 + zips/ 생성 (--check: 점검만)
+zips/                       claude.ai 업로드용 스킬별 zip
 .claude-plugin/             Claude Code 플러그인·마켓플레이스 정의
 ```
 
