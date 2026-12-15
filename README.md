@@ -1,0 +1,57 @@
+# koreport-depart
+
+제조회사 부서별 반복 업무를 맡는 Agent Skill 10개입니다. 같은 부서가 다음 달, 다른 차종, 다른 파일 형식으로 올려도 같은 규칙으로 계산·판정하고 보고 문장·메일 초안까지 만듭니다. 보고 문장은 [koreport-revise](https://github.com/iksangyoo-sys/koreport-revise)의 문장 기준, 장표는 [koreport-skill](https://github.com/iksangyoo-sys/koreport-skill)의 회사 양식을 따릅니다.
+
+## 스킬 목록
+
+| No | 부서 | 스킬 | 맡는 일 | 작동 문구 예 |
+|---|---|---|---|---|
+| 01 | 기획 | `depart-planning-onepage` | 회의 PPT → 결정용 세로 A4 원페이지 | 회의자료 요약해 줘, 원페이지로 정리해 줘 |
+| 02 | 자재 | `depart-material-requirement` | 생산계획·BOM·재고 → 부족량·발주량·마감일 | 자재 소요량 뽑아 줘, 부족한 자재 찾아 줘 |
+| 03 | 재고 | `depart-inventory-grade` | 품번 재고 → 장부 확인·등급·처리 제안 | 재고 진단해 줘, 악성재고 찾아 줘 |
+| 04 | 물류 | `depart-logistics-shipping` | 납품 요청(메일·표) → 출하지시·배분 | 납품요청 정리해 줘, 출하지시서 만들어 줘 |
+| 05 | 무역 | `depart-trade-docs-check` | PO·CI·PL 대조 → NG·금액 영향·재발행 요청 | 선적서류 검증해 줘, PO CI PL 대조해 줘 |
+| 06 | 영업 | `depart-sales-weekly` | 주간 출하 → 증산·감산 판정·회의 장표 | 주간 출하 분석해 줘, 증산할 품번 뽑아 줘 |
+| 07 | 소싱 | `depart-sourcing-quote` | 조건 다른 견적 → 도착단가·순위·재협상 메일 | 견적 비교해 줘, 도착단가로 견적 맞춰 줘 |
+| 08 | 품질 | `depart-quality-audit` | 공정감사 → 협력사별 개선요청서 | 개선요청서 만들어 줘, 심사 결과 회신문 써 줘 |
+| 09 | 인사 | `depart-hr-interview` | 면접 메모 → 평가 취합·2차 추천 | 면접 평가 정리해 줘, 면접 메모 취합해 줘 |
+| 10 | 재무 | `depart-finance-card` | 카드 내역 × 경비규정 → 소명 대상 | 법인카드 점검해 줘, 경비 규정 위반 찾아 줘 |
+
+## 설치
+
+**Claude Code·Codex·Cursor 등 (10개 한 번에)**
+
+```bash
+npx skills add iksangyoo-sys/koreport-depart
+```
+
+일부만 고르려면 설치 중 목록에서 선택합니다.
+
+**Claude Code 플러그인으로**
+
+```
+/plugin marketplace add iksangyoo-sys/koreport-depart
+/plugin install koreport-depart@koreport-depart
+```
+
+**claude.ai (웹·데스크톱 앱)**
+
+[Releases](https://github.com/iksangyoo-sys/koreport-depart/releases)에서 필요한 부서의 `depart-*.zip`을 받아 설정 → 기능(Capabilities) → 스킬에서 업로드합니다. zip 하나가 스킬 하나입니다. 저장소를 받아 `python scripts/build.py`를 실행해도 `dist/`에 같은 zip 10개가 생깁니다.
+
+함께 설치하면 좋은 스킬: koreport-revise(보고 문장 기준), koreport-skill(회사 양식 장표, 01·06에서 사용). 없으면 부서 스킬이 공통 규칙 5·8·9를 직접 지킵니다.
+
+## 쓰는 법
+
+부서 파일(엑셀·PPT·메일 텍스트)을 올리고 작동 문구로 요청합니다. 스킬 이름을 부르지 않아도 됩니다. 결과 끝에는 항상 **확인 필요** 목록이 붙습니다. 자료에 없는 숫자·이름·날짜는 만들지 않습니다.
+
+## 구성
+
+```
+shared/common-rules.md      공통 규칙 1~10 (원본, 여기만 고친다)
+skills/<스킬>/SKILL.md       부서별 매개변수·계산·산출물
+skills/<스킬>/references/common-rules.md   build.py가 복사한 사본
+scripts/build.py            사본 복사 + 점검 + zip 생성 (--check: 점검만)
+.claude-plugin/             Claude Code 플러그인·마켓플레이스 정의
+```
+
+규칙을 바꿀 때: 공통 규칙은 `shared/common-rules.md`, 부서 기준(한도·주수·가중치·기한)은 각 SKILL.md 맨 앞 **매개변수** 표만 고친 뒤 `python scripts/build.py`를 실행하고 커밋합니다. 실습 파일의 품번·업체·사람·금액은 스킬에 넣지 않습니다(build.py가 실습 파일명 흔적을 막습니다).

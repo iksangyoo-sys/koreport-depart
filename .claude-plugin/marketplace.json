@@ -1,0 +1,12 @@
+{
+  "name": "koreport-depart",
+  "owner": { "name": "iksangyoo-sys" },
+  "plugins": [
+    {
+      "name": "koreport-depart",
+      "source": "./",
+      "description": "부서별 반복 업무 스킬 10개(기획·자재·재고·물류·무역·영업·소싱·품질·인사·재무)",
+      "version": "1.0.0"
+    }
+  ]
+}
