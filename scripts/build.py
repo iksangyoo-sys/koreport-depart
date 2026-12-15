@@ -82,7 +82,10 @@ def main():
             with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
                 for f in sorted(d.rglob("*")):
                     if f.is_file():
-                        zf.write(f, f"{d.name}/{f.relative_to(d).as_posix()}")
+                        # 고정 시각: 내용이 같으면 zip도 같게 (불필요한 변경 방지)
+                        info = zipfile.ZipInfo(f"{d.name}/{f.relative_to(d).as_posix()}", (2026, 1, 1, 0, 0, 0))
+                        info.compress_type = zipfile.ZIP_DEFLATED
+                        zf.writestr(info, f.read_bytes())
         print(f"zip {len(skills)}개 → {DIST}")
     print(f"✓ 스킬 {len(skills)}개 점검 통과")
 
