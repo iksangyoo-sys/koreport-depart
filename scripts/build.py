@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""공통 규칙 복사 + 스킬 점검 + claude.ai 업로드용 zip 생성.
+"""공통 규칙 복사 + 스킬 점검 + 스킬 하나만 올릴 때 쓰는 로컬 zip 생성.
 
     python scripts/build.py           # 복사·점검·zip(zips/)
     python scripts/build.py --check   # 사본이 원본과 같은지, 점검만 (파일을 바꾸지 않음)
+
+zips/*.zip 은 커밋하지 않는다. 저장소 zip(koreport-depart-main.zip) 안에
+들어가면 claude.ai 플러그인 업로드가 중첩 zip으로 거절된다.
+10개를 한 번에 올릴 때는 저장소 zip을 플러그인으로 올린다.
 """
 import re
 import sys
