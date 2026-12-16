@@ -34,11 +34,30 @@ npx skills add iksangyoo-sys/koreport-depart
 /plugin install koreport-depart@koreport-depart
 ```
 
-**claude.ai 플러그인 (10개 한 번에)**
+**claude.ai · Codex (같은 zip, 10개 한 번에)**
 
-GitHub에서 Code → Download ZIP으로 받은 `koreport-depart-main.zip`을 플러그인으로 업로드합니다. 이 파일 안에 `.claude-plugin/plugin.json`과 `skills/*/SKILL.md`가 있습니다.
+GitHub에서 Code → Download ZIP으로 받은 `koreport-depart-main.zip`을 각 앱의 플러그인 업로드에 올립니다.
 
-저장소에는 스킬 zip을 넣지 않습니다. zip 안에 또 zip이 있으면 claude.ai가 `Zip cannot contain nested zip files`로 거절합니다.
+- claude.ai는 `.claude-plugin/plugin.json`을 읽습니다.
+- Codex는 `.codex-plugin/plugin.json`과 `skills/`를 읽습니다.
+
+저장소에는 스킬 zip을 넣지 않습니다. zip 안에 또 zip이 있으면 업로드가 `Zip cannot contain nested zip files`로 거절됩니다.
+
+**Gemini CLI**
+
+Gemini CLI는 zip 업로드가 아니라 확장 폴더를 설치합니다. 받은 zip을 풀고, `gemini-extension.json`이 있는 폴더를 지정합니다.
+
+```bash
+gemini extensions install "C:\경로\koreport-depart-main"
+```
+
+GitHub에서 바로 설치할 수도 있습니다.
+
+```bash
+gemini extensions install https://github.com/iksangyoo-sys/koreport-depart
+```
+
+스킬은 `skills/*/SKILL.md`에서 자동으로 읽습니다.
 
 **스킬 하나만**
 
@@ -59,6 +78,8 @@ skills/<스킬>/references/common-rules.md   build.py가 복사한 사본
 scripts/build.py            사본 복사 + 점검 + 로컬 zips/ 생성 (--check: 점검만)
 zips/                       로컬 전용. 스킬 하나만 올릴 때 쓰고, 저장소에는 올리지 않음
 .claude-plugin/plugin.json  claude.ai 플러그인 매니페스트
+.codex-plugin/plugin.json   Codex 플러그인 매니페스트
+gemini-extension.json       Gemini CLI 확장 매니페스트
 .claude-plugin/             Claude Code 플러그인·마켓플레이스 정의
 ```
 
