@@ -72,7 +72,7 @@ gemini extensions install https://github.com/iksangyoo-sys/koreport-depart
 ## 구성
 
 ```
-shared/common-rules.md      공통 규칙 1~10 (원본, 여기만 고친다)
+shared/common-rules.md      공통 규칙 1~12 (원본, 여기만 고친다)
 skills/<스킬>/SKILL.md       부서별 매개변수·계산·산출물
 skills/<스킬>/references/common-rules.md   build.py가 복사한 사본
 scripts/build.py            사본 복사 + 점검 + 로컬 zips/ 생성 (--check: 점검만)
@@ -84,3 +84,11 @@ gemini-extension.json       Gemini CLI 확장 매니페스트
 ```
 
 규칙을 바꿀 때: 공통 규칙은 `shared/common-rules.md`, 부서 기준(한도·주수·가중치·기한)은 각 SKILL.md 맨 앞 **매개변수** 표만 고친 뒤 `python scripts/build.py`를 실행하고 커밋합니다. 실습 파일의 품번·업체·사람·금액은 스킬에 넣지 않습니다(build.py가 실습 파일명 흔적을 막습니다).
+
+## 바뀐 점
+
+- 1.1.0 (2026-12-16): 정부 부처 전략목표 성과분석 보고서(일반화해 반영, 원문 미수록)의 지표 쓰는 법과 점검 관점을 반영했다.
+  공통 규칙 11(지표 정의·좋은 방향·추이·목표 근거·내부/외부 원인·조치+시기), 12(개인정보·협력사 정보·기술자료 요구 제한)를 추가했다.
+  부서별로 공급 집중(자재·소싱), 과잉 재고·자사 사유(재고), 적재 한도·요청일 차이(물류), 인도조건·원산지(무역),
+  연속 미달(영업), 가격 연동 조건(소싱), 안전 즉시조치·반복 지적(품질), 직무 무관 정보·이해관계(인사),
+  중복 승인·출장비 중복·대상 미기재·반복(재무), 추이 열·선택지별 영향(기획)을 더했다.

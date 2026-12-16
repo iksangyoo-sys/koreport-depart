@@ -1,6 +1,6 @@
 {
   "name": "koreport-depart",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "부서별 반복 업무 스킬 10개(기획·자재·재고·물류·무역·영업·소싱·품질·인사·재무). 보고 문장은 koreport-revise, 장표는 koreport-skill 기준을 따른다.",
   "author": { "name": "iksangyoo-sys" },
   "license": "MIT",
