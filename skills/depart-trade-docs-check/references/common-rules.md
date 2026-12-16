@@ -1,4 +1,4 @@
-# 공통 규칙 1~12 (부서 스킬 10개 공통)
+# 공통 규칙 1~12 (부서 스킬 공통)
 
 > 원본은 저장소의 `shared/common-rules.md` 하나다. 각 스킬의 `references/common-rules.md`는 `scripts/build.py`가 복사한 사본이므로 직접 고치지 않는다.
 
