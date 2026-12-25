@@ -82,7 +82,7 @@ gemini extensions install https://github.com/iksangyoo-sys/koreport-depart
 ## 구성
 
 ```
-shared/common-rules.md      공통 규칙 1~12 (원본, 여기만 고친다)
+shared/common-rules.md      공통 규칙 1~13 (원본, 여기만 고친다)
 skills/<스킬>/SKILL.md       부서별 매개변수·계산·산출물
 skills/<스킬>/references/common-rules.md   build.py가 복사한 사본
 scripts/build.py            사본 복사 + 점검 + 로컬 zips/ 생성 (--check: 점검만)
@@ -96,6 +96,10 @@ gemini-extension.json       Gemini CLI 확장 매니페스트
 규칙을 바꿀 때: 공통 규칙은 `shared/common-rules.md`, 부서 기준(한도·주수·가중치·기한)은 각 SKILL.md 맨 앞 **매개변수** 표만 고친 뒤 `python scripts/build.py`를 실행하고 커밋합니다. 실습 파일의 품번·업체·사람·금액은 스킬에 넣지 않습니다(build.py가 실습 파일명 흔적을 막습니다).
 
 ## 바뀐 점
+
+- 1.3.0 (2026-12-25): koreport-skill·goreport-skill의 검증 보강(수치 역검증, 점검 미실행을 통과로 쓰지 않기)을 업무 스킬에 맞게 옮겼다.
+  공통 규칙 13(행 보존·숫자 되짚기·미실시 표기·치명 오류 6가지)을 추가하고, 11에 산식·기준이 바뀌면 밝히는 줄을 더했다.
+  보고서 교정용 수치 대조기와 100점 평가표는 계산·판정 업무와 맞지 않아 넣지 않았다.
 
 - 1.2.0 (2026-12-16): 이차전지 소재 제조회사 직무정의서 14개 직무를 기준으로, 기존 10개가 맡지 않던 부문 스킬 10개(11~20)를 추가했다.
   안전·환경·생산·품질(분석)·품질(관리)·기계정비·전기정비·행정비서·마케팅·보안IT. 각 스킬은 직무정의서의 업무 산출물(개선조치 관리대장, 방류수질 기준 비교표, 생산일보, 분석 결과, 8D, 설비이력카드, 프로그램 백업, 경영진 일정표, 월 매출 마감, 권한 매트릭스)을 결과물로 삼는다.
